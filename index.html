@@ -146,5 +146,37 @@ window.addEventListener('hashchange',view); audience(saved); view();
 fetch('content.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(C){render(C);audience(saved);view()}).catch(function(e){console.error(e);$('#err').hidden=false});
 })();
 </script>
+<div id="consent" hidden role="region" aria-label="통계 수집 동의" style="position:fixed;left:8px;right:8px;bottom:68px;max-width:704px;margin:0 auto;z-index:5;background:#fff;border:2px solid #14213d;border-radius:12px;padding:14px 16px;font-size:14px">
+<p style="margin:0 0 10px">이 매거진은 이용 통계를 위해 Google Analytics(쿠키)를 사용합니다. 거부해도 모든 내용을 볼 수 있습니다.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" data-consent="no" style="min-height:44px;border:2px solid #14213d;border-radius:8px;background:#fff;color:#14213d;font:700 15px inherit">거부</button><button type="button" data-consent="yes" style="min-height:44px;border:2px solid #14213d;border-radius:8px;background:#14213d;color:#fff;font:700 15px inherit">동의</button></div>
+</div>
+<script>
+(function(){
+  var ID='G-CSDJ10V7WT';
+  if(location.hostname!=='helper83.github.io')return;
+  var box=document.getElementById('consent'), loaded=false;
+  function get(){try{return localStorage.getItem('ga')}catch(e){return null}}
+  function set(v){try{localStorage.setItem('ga',v)}catch(e){}}
+  function load(){
+    if(loaded)return; loaded=true;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date());
+    gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+    var t=document.createElement('script'); t.async=true; t.src='https://www.googletagmanager.com/gtag/js?id='+ID; document.head.appendChild(t);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-consent]'),function(b){
+    b.onclick=function(){
+      var v=b.getAttribute('data-consent'); set(v); box.hidden=true;
+      if(v==='yes')load(); else if(loaded){window['ga-disable-'+ID]=true; location.reload()}
+    };
+  });
+  var f=document.querySelector('footer'), link=document.createElement('button');
+  link.type='button'; link.textContent='통계 수집 설정';
+  link.style.cssText='display:block;min-height:44px;border:0;background:none;padding:0;color:#1b46c2;text-decoration:underline;font:inherit;cursor:pointer';
+  link.onclick=function(){box.hidden=false}; f.appendChild(link);
+  if(get()==='yes')load(); else if(get()!=='no')box.hidden=false;
+})();
+</script>
 </body>
 </html>
