@@ -99,10 +99,15 @@ function render(C){
   add(s,todo,a('진로적성진단 바로가기',K+'counsel/psyexam'),cta);
 
   var j=sec('jobs','채용·인턴');
-  C.jobs.forEach(function(x){
-    add(j,el('div',{'class':'item'},el('div',{},el('strong',{text:x.title,style:'display:block'}),el('span',{text:x.company,style:'display:block'}),el('span',{'class':'sm',text:x.deadline}),dday(x.due)),a('보기',x.url,'go')));
+  [['추천채용',function(x){return x.type==='추천채용'}],['일반채용',function(x){return x.type!=='추천채용'}]].forEach(function(g){
+    var list=C.jobs.filter(g[1]); if(!list.length)return;
+    add(j,el('h3',{text:g[0],style:'margin:8px 0 0;font-size:19px;font-weight:900;color:#1b46c2'}));
+    list.forEach(function(x){
+      add(j,el('div',{'class':'item'},el('div',{},el('strong',{text:x.title,style:'display:block'}),el('span',{text:x.company,style:'display:block'}),el('span',{'class':'sm',text:x.deadline}),dday(x.due)),a('보기',x.url,'go')));
+    });
+    if(g[0]==='추천채용')add(j,el('div',{},a('추천채용공고 전체 보기',K+'recruit/recommend')));
   });
-  add(j,p(C.jobsNote,'sm'),a('추천채용공고 전체 보기',K+'recruit/recommend'));
+  add(j,p(C.jobsNote,'sm'));
   var po=sec('jobs','외부 정책 소식 · 온통청년'), Y='https://www.youthcenter.go.kr/';
   add(po,el('div',{},a('청년소식',Y+'bbs03List/46'),a('청년정책 검색',Y+'youthPolicy/ythPlcyTotalSearch'),a('국내외 일경험',Y+'youthPolicy/ythPlcyOverseasMain')));
 
